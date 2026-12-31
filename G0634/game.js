@@ -33,62 +33,77 @@
     facing: 0
   };
 
-  // Interactable scenery with original story fragments
+  // Interactable scenery with position, shape, state, and reset values
   const landmarks = [
     {
       id: "lantern",
       x: 190,
       y: 165,
       radius: 26,
+      shape: "pillar",
       type: "lantern",
+      state: "idle",
+      discovered: false,
+      resetValue: { x: 190, y: 165, state: "idle", discovered: false },
       title: "Rusted Lantern Post",
       tag: "Fragment I • The First Spark",
-      text: "A brass lantern hangs crookedly from ironwork. Etched into its base: 'When the mist rises from the basin, keep the wick trimmed—light is the only map the vale remembers.'",
-      discovered: false
+      text: "A brass lantern hangs crookedly from ironwork. Etched into its base: 'When the mist rises from the basin, keep the wick trimmed—light is the only map the vale remembers.'"
     },
     {
       id: "well",
       x: 750,
       y: 155,
       radius: 30,
+      shape: "ring",
       type: "well",
+      state: "idle",
+      discovered: false,
+      resetValue: { x: 750, y: 155, state: "idle", discovered: false },
       title: "Sunken Stone Well",
       tag: "Fragment II • Echoes Below",
-      text: "Cool air drifts up from the mossy stones. A copper coin rests on the rim beside a note: 'We lowered the bells into the water so the storm could not ring them.'",
-      discovered: false
+      text: "Cool air drifts up from the mossy stones. A copper coin rests on the rim beside a note: 'We lowered the bells into the water so the storm could not ring them.'"
     },
     {
       id: "oak",
       x: 170,
       y: 395,
       radius: 34,
+      shape: "canopy",
       type: "oak",
+      state: "idle",
+      discovered: false,
+      resetValue: { x: 170, y: 395, state: "idle", discovered: false },
       title: "Hollow Elder Oak",
       tag: "Fragment III • Keeper's Ledger",
-      text: "Inside the dry hollow sits a waxed-cloth journal. The final entry reads: 'Five embers scattered before the fog settled. Whoever finds them, relight the clearing.'",
-      discovered: false
+      text: "Inside the dry hollow sits a waxed-cloth journal. The final entry reads: 'Five embers scattered before the fog settled. Whoever finds them, relight the clearing.'"
     },
     {
       id: "sundial",
       x: 480,
       y: 140,
       radius: 26,
+      shape: "disc",
       type: "sundial",
+      state: "idle",
+      discovered: false,
+      resetValue: { x: 480, y: 140, state: "idle", discovered: false },
       title: "Broken Sundial",
       tag: "Fragment IV • Frozen Hour",
-      text: "The bronze gnomon is snapped in half, yet its shadow still points toward the center of the glade. 'Time does not stop here; it merely waits for company.'",
-      discovered: false
+      text: "The bronze gnomon is snapped in half, yet its shadow still points toward the center of the glade. 'Time does not stop here; it merely waits for company.'"
     },
     {
       id: "shrine",
       x: 765,
       y: 390,
       radius: 28,
+      shape: "obelisk",
       type: "shrine",
+      state: "idle",
+      discovered: false,
+      resetValue: { x: 765, y: 390, state: "idle", discovered: false },
       title: "Mossy Waystone",
       tag: "Fragment V • The Return",
-      text: "Warmth lingers in the carved runes. As your fingers trace the stone, the distant lanterns flicker in unison—the vale's memory is whole again.",
-      discovered: false
+      text: "Warmth lingers in the carved runes. As your fingers trace the stone, the distant lanterns flicker in unison—the vale's memory is whole again."
     }
   ];
 
@@ -115,8 +130,12 @@
   function resetGame() {
     player.x = W / 2;
     player.y = H / 2 + 50;
+    player.facing = 0;
     landmarks.forEach((l) => {
-      l.discovered = false;
+      l.x = l.resetValue.x;
+      l.y = l.resetValue.y;
+      l.state = l.resetValue.state;
+      l.discovered = l.resetValue.discovered;
     });
     activeFragment = null;
     firstInteractionDone = false;
@@ -126,6 +145,7 @@
 
   function openFragment(landmark) {
     landmark.discovered = true;
+    landmark.state = "completed";
     firstInteractionDone = true;
     activeFragment = landmark;
     storyTag.textContent = landmark.tag;
@@ -253,6 +273,18 @@
     const pad = 28;
     player.x = Math.max(pad, Math.min(W - pad, player.x));
     player.y = Math.max(pad, Math.min(H - pad, player.y));
+
+    // Sync interactive object states: completed > selected > idle
+    const nearest = getNearestInteractable();
+    for (const l of landmarks) {
+      if (l.discovered) {
+        l.state = "completed";
+      } else if (nearest === l && gameState === "playing") {
+        l.state = "selected";
+      } else {
+        l.state = "idle";
+      }
+    }
   }
 
   function drawBackground() {
@@ -313,16 +345,29 @@
     ctx.ellipse(0, 16, l.radius * 0.9, l.radius * 0.38, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Glow if discovered or near
-    if (l.discovered || isNear) {
+    // Distinct state visuals: idle, selected, completed
+    if (l.state === "completed") {
       const glowRadius = l.radius + 18 + Math.sin(animClock * 3) * 3;
       const g = ctx.createRadialGradient(0, 0, 4, 0, 0, glowRadius);
-      g.addColorStop(0, l.discovered ? "rgba(243, 181, 98, 0.35)" : "rgba(126, 214, 223, 0.28)");
+      g.addColorStop(0, "rgba(243, 181, 98, 0.38)");
       g.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(0, 0, glowRadius, 0, Math.PI * 2);
       ctx.fill();
+
+      ctx.strokeStyle = "rgba(243, 181, 98, 0.65)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, l.radius + 6, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (l.state === "selected") {
+      const pulseR = l.radius + 10 + Math.sin(animClock * 5) * 2.5;
+      ctx.strokeStyle = "#7ed6df";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, pulseR, 0, Math.PI * 2);
+      ctx.stroke();
     }
 
     // Distinct silhouette per scenery type
