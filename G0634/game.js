@@ -21,6 +21,7 @@
   const keys = new Set();
   let gameState = "title"; // "title" | "playing" | "reading" | "victory"
   let activeFragment = null;
+  let firstInteractionDone = false;
   let lastTime = performance.now();
   let animClock = 0;
 
@@ -118,12 +119,14 @@
       l.discovered = false;
     });
     activeFragment = null;
+    firstInteractionDone = false;
     updateCounter();
     startGame();
   }
 
   function openFragment(landmark) {
     landmark.discovered = true;
+    firstInteractionDone = true;
     activeFragment = landmark;
     storyTag.textContent = landmark.tag;
     storyTitle.textContent = landmark.title;
@@ -253,27 +256,62 @@
   }
 
   function drawBackground() {
+    // Low-contrast muted background to separate from high-contrast usable objects
     const grad = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 540);
-    grad.addColorStop(0, "#1c3338");
-    grad.addColorStop(1, "#0d171c");
+    grad.addColorStop(0, "#132228");
+    grad.addColorStop(1, "#091115");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
+    // Distant muted tree silhouettes along the room perimeter
+    ctx.fillStyle = "#0e1a1f";
+    for (let x = 30; x < W; x += 90) {
+      ctx.beginPath();
+      ctx.arc(x, 22, 38, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + 40, H - 18, 34, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     // Subtle stone path rings
-    ctx.strokeStyle = "rgba(143, 166, 178, 0.08)";
+    ctx.strokeStyle = "rgba(143, 166, 178, 0.07)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(W / 2, H / 2, 160, 0, Math.PI * 2);
+    ctx.arc(W / 2, H / 2, 150, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(W / 2, H / 2, 280, 0, Math.PI * 2);
+    ctx.arc(W / 2, H / 2, 265, 0, Math.PI * 2);
     ctx.stroke();
+
+    // Dormant / inactive later hazards (low-hazard room)
+    const dormantVents = [
+      { x: 70, y: 70 },
+      { x: W - 70, y: 70 },
+      { x: 70, y: H - 70 },
+      { x: W - 70, y: H - 70 }
+    ];
+    for (const v of dormantVents) {
+      ctx.fillStyle = "#121d22";
+      ctx.strokeStyle = "#1e2f36";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(v.x, v.y, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
   }
 
   function drawLandmark(l, isNear) {
     ctx.save();
     ctx.translate(l.x, l.y);
+
+    // High-contrast pedestal shadow for usable object separation
+    ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+    ctx.beginPath();
+    ctx.ellipse(0, 16, l.radius * 0.9, l.radius * 0.38, 0, 0, Math.PI * 2);
+    ctx.fill();
 
     // Glow if discovered or near
     if (l.discovered || isNear) {
@@ -343,6 +381,15 @@
       ctx.font = "600 12px Segoe UI, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("[E] Inspect", 0, -l.radius - 12);
+    }
+
+    // Short hint on the first interaction; removed after success
+    if (!firstInteractionDone && l.id === "lantern" && gameState === "playing") {
+      const pulse = 0.75 + 0.25 * Math.sin(animClock * 4);
+      ctx.fillStyle = `rgba(243, 181, 98, ${pulse.toFixed(2)})`;
+      ctx.font = "600 12px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Hint: Walk up & press E or Click", 0, l.radius + 26);
     }
 
     ctx.restore();
