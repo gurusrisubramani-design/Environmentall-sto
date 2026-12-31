@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lanterns of the Sunken Vale — G0634</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud-bar">
+      <div class="hud-title">
+        <span class="dot"></span>
+        <span>Sunken Vale</span>
+      </div>
+      <div class="hud-progress" id="fragmentCounter">Fragments: 0 / 5</div>
+      <div class="hud-controls">Move: WASD / Arrows &nbsp;•&nbsp; Interact: E / Space / Click</div>
+    </header>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="960" height="580" aria-label="2D Adventure Game Canvas"></canvas>
+
+      <!-- Start Overlay -->
+      <div class="overlay" id="startOverlay">
+        <div class="overlay-card">
+          <p class="eyebrow">G0634 • Single-Screen 2D Adventure</p>
+          <h1>Lanterns of the Sunken Vale</h1>
+          <p class="subtitle">
+            Wander the twilight clearing and inspect ancient relics to piece together
+            what happened to the vale's last keeper.
+          </p>
+          <button id="startBtn" class="primary-btn" type="button">Begin Expedition</button>
+        </div>
+      </div>
+
+      <!-- Story Fragment Modal / Toast -->
+      <div class="story-box hidden" id="storyBox" role="dialog" aria-live="polite">
+        <div class="story-header">
+          <span class="story-tag" id="storyTag">Fragment</span>
+          <button class="close-btn" id="closeStoryBtn" type="button" aria-label="Close">×</button>
+        </div>
+        <h2 id="storyTitle">Title</h2>
+        <p id="storyText">Story text...</p>
+        <p class="story-hint">Press E, Space, or click × to continue</p>
+      </div>
+
+      <!-- Victory Banner -->
+      <div class="overlay hidden" id="victoryOverlay">
+        <div class="overlay-card">
+          <p class="eyebrow">All 5 Fragments Discovered</p>
+          <h1>The Vale Remembers</h1>
+          <p class="subtitle">
+            You have gathered every echo left behind by the keeper. The lanterns burn
+            brightly once more, guiding travelers safely through the mist.
+          </p>
+          <button id="replayBtn" class="primary-btn" type="button">Explore Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
