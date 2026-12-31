@@ -15,17 +15,22 @@
 }
 
 body {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: radial-gradient(circle at top, #172730 0%, var(--bg) 70%);
   color: var(--text);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  padding: 16px;
+  padding: 12px;
 }
 
 .game-shell {
+  display: flex;
+  flex-direction: column;
   width: min(980px, 100%);
+  max-height: 100%;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -73,15 +78,53 @@ body {
 
 .canvas-wrap {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
-  aspect-ratio: 960 / 580;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #0a1115;
 }
 
 canvas {
   display: block;
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
+  max-height: calc(100dvh - 120px);
+  width: auto;
+  height: auto;
+  aspect-ratio: 960 / 540;
+}
+
+.footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(10, 16, 20, 0.85);
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.secondary-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(25, 41, 50, 0.9);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.secondary-btn:hover {
+  border-color: var(--accent);
+  background: rgba(35, 56, 68, 0.95);
 }
 
 .overlay {

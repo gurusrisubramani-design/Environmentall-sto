@@ -6,6 +6,7 @@
   const victoryOverlay = document.getElementById("victoryOverlay");
   const startBtn = document.getElementById("startBtn");
   const replayBtn = document.getElementById("replayBtn");
+  const retryBtn = document.getElementById("retryBtn");
   const fragmentCounter = document.getElementById("fragmentCounter");
 
   const storyBox = document.getElementById("storyBox");
@@ -58,7 +59,7 @@
     {
       id: "oak",
       x: 170,
-      y: 430,
+      y: 395,
       radius: 34,
       type: "oak",
       title: "Hollow Elder Oak",
@@ -80,7 +81,7 @@
     {
       id: "shrine",
       x: 765,
-      y: 425,
+      y: 390,
       radius: 28,
       type: "shrine",
       title: "Mossy Waystone",
@@ -188,15 +189,21 @@
     keys.delete(e.key.toLowerCase());
   });
 
+  function getCanvasCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * W,
+      y: ((e.clientY - rect.top) / rect.height) * H
+    };
+  }
+
   canvas.addEventListener("click", (e) => {
     if (gameState === "reading") {
       closeFragment();
       return;
     }
     if (gameState !== "playing") return;
-    const rect = canvas.getBoundingClientRect();
-    const cx = ((e.clientX - rect.left) / rect.width) * W;
-    const cy = ((e.clientY - rect.top) / rect.height) * H;
+    const { x: cx, y: cy } = getCanvasCoords(e);
     for (const l of landmarks) {
       if (Math.hypot(cx - l.x, cy - l.y) <= l.radius + 14) {
         const distToPlayer = Math.hypot(player.x - l.x, player.y - l.y);
@@ -210,6 +217,7 @@
 
   startBtn.addEventListener("click", startGame);
   replayBtn.addEventListener("click", resetGame);
+  retryBtn.addEventListener("click", resetGame);
   closeStoryBtn.addEventListener("click", closeFragment);
 
   function update(dt) {

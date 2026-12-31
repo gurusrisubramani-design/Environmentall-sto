@@ -12,13 +12,19 @@
       <div class="hud-title">
         <span class="dot"></span>
         <span>Sunken Vale</span>
+        <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
       </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
+  </div>
       <div class="hud-progress" id="fragmentCounter">Fragments: 0 / 5</div>
       <div class="hud-controls">Move: WASD / Arrows &nbsp;•&nbsp; Interact: E / Space / Click</div>
     </header>
 
     <div class="canvas-wrap">
-      <canvas id="gameCanvas" width="960" height="580" aria-label="2D Adventure Game Canvas"></canvas>
+      <canvas id="gameCanvas" width="960" height="540" aria-label="2D Adventure Game Canvas"></canvas>
 
       <!-- Start Overlay -->
       <div class="overlay" id="startOverlay">
@@ -30,19 +36,43 @@
             what happened to the vale's last keeper.
           </p>
           <button id="startBtn" class="primary-btn" type="button">Begin Expedition</button>
-        </div>
+          <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
       </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
+  </div>
+        <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
+      </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
+  </div>
 
       <!-- Story Fragment Modal / Toast -->
       <div class="story-box hidden" id="storyBox" role="dialog" aria-live="polite">
         <div class="story-header">
           <span class="story-tag" id="storyTag">Fragment</span>
           <button class="close-btn" id="closeStoryBtn" type="button" aria-label="Close">×</button>
-        </div>
+          <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
+      </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
+  </div>
         <h2 id="storyTitle">Title</h2>
         <p id="storyText">Story text...</p>
         <p class="story-hint">Press E, Space, or click × to continue</p>
+        <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
       </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
+  </div>
 
       <!-- Victory Banner -->
       <div class="overlay hidden" id="victoryOverlay">
@@ -54,9 +84,33 @@
             brightly once more, guiding travelers safely through the mist.
           </p>
           <button id="replayBtn" class="primary-btn" type="button">Explore Again</button>
-        </div>
+          <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
       </div>
-    </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
+  </div>
+        <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
+      </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
+  </div>
+      <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
+      </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
+  </div>
+    <footer class="footer-bar">
+      <div class="footer-instructions">
+        Walk near glowing scenery and press <strong>E</strong>, <strong>Space</strong>, or <strong>Click</strong> to inspect.
+      </div>
+      <button id="retryBtn" class="secondary-btn" type="button">Retry</button>
+    </footer>
   </div>
 
   <script src="game.js"></script>
