@@ -143,7 +143,8 @@
     startGame();
   }
 
-  function openFragment(landmark) {
+  function inspectLandmark(landmark) {
+    if (!landmark || landmark.discovered) return false;
     landmark.discovered = true;
     landmark.state = "completed";
     firstInteractionDone = true;
@@ -154,6 +155,7 @@
     storyBox.classList.remove("hidden");
     gameState = "reading";
     updateCounter();
+    return true;
   }
 
   function closeFragment() {
@@ -183,15 +185,15 @@
     return best;
   }
 
-  function handleInteract() {
+  function handleInteract(targetLandmark = null) {
     if (gameState === "reading") {
       closeFragment();
       return;
     }
     if (gameState !== "playing") return;
-    const target = getNearestInteractable();
-    if (target) {
-      openFragment(target);
+    const target = targetLandmark || getNearestInteractable();
+    if (target && !target.discovered) {
+      inspectLandmark(target);
     }
   }
 
@@ -212,6 +214,10 @@
     keys.delete(e.key.toLowerCase());
   });
 
+  window.addEventListener("blur", () => {
+    keys.clear();
+  });
+
   function getCanvasCoords(e) {
     const rect = canvas.getBoundingClientRect();
     return {
@@ -222,7 +228,7 @@
 
   canvas.addEventListener("click", (e) => {
     if (gameState === "reading") {
-      closeFragment();
+      handleInteract();
       return;
     }
     if (gameState !== "playing") return;
@@ -231,7 +237,7 @@
       if (Math.hypot(cx - l.x, cy - l.y) <= l.radius + 14) {
         const distToPlayer = Math.hypot(player.x - l.x, player.y - l.y);
         if (distToPlayer <= l.radius + player.radius + 45) {
-          openFragment(l);
+          handleInteract(l);
         }
         break;
       }
